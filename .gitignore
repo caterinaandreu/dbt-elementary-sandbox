@@ -1,0 +1,5 @@
+.venv/
+target/
+elementary_test/logs
+elementary_test/edr_target/dbt.log
+elementary_test/edr_target/edr.log

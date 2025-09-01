@@ -1,0 +1,27 @@
+
+version: 2
+
+models:
+  - name: test_model
+    columns:
+      - name: partition_date
+        data_type: DATE
+        data_tests:
+          - elementary.column_anomalies:
+              anomaly_direction: spike
+              column_anomalies:
+                - null_percent
+      - name: value
+        data_type: FLOAT64
+    data_tests:
+      - elementary.volume_anomalies:
+          fail_on_zero: true
+    config:
+      elementary:
+        time_bucket:
+          count: 1
+          period: day
+        detection_delay:
+          count: 1
+          period: day
+        timestamp_column: partition_date
